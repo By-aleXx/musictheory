@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Aplicación interactiva para aprender teoría musical con lecciones progresivas y ejercicios prácticos">
+  <title>MusicTheory - Aprende Teoría Musical</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+    <svg id="themeIcon" viewBox="0 0 24 24">
+      <path
+        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </svg>
+  </button>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page active">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>🎵 MusicTheory</h1>
+          <p>Inicia sesión para continuar tu aprendizaje</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Correo Electrónico</label>
+            <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn">Iniciar Sesión</button>
+        </form>
+        <div class="auth-footer">
+          ¿No tienes cuenta? <a href="#" id="showRegister">Regístrate aquí</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Page -->
+  <div id="registerPage" class="page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>🎵 MusicTheory</h1>
+          <p>Crea tu cuenta y comienza a aprender</p>
+        </div>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="registerName">Nombre Completo</label>
+            <input type="text" id="registerName" placeholder="Juan Pérez" required>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Correo Electrónico</label>
+            <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Contraseña</label>
+            <input type="password" id="registerPassword" placeholder="••••••••" required minlength="6">
+          </div>
+          <button type="submit" class="btn">Crear Cuenta</button>
+        </form>
+        <div class="auth-footer">
+          ¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión aquí</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboardPage" class="page">
+    <div class="container">
+      <div class="dashboard-header">
+        <h1>🎵 MusicTheory</h1>
+        <p>Aprende teoría musical de forma interactiva</p>
+      </div>
+
+      <div class="user-info">
+        <div>
+          <h3 id="userName">Usuario</h3>
+          <p>Continúa tu progreso musical</p>
+        </div>
+        <button class="btn btn-logout" id="logoutBtn">Cerrar Sesión</button>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Note Recognition -->
+        <div class="lesson-card" data-lesson="notes">
+          <div class="lesson-icon">🎼</div>
+          <h3>Reconocimiento de Notas</h3>
+          <p>Aprende a identificar notas en el pentagrama y el teclado</p>
+          <div class="lesson-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%" data-progress="notes"></div>
+            </div>
+            <span class="progress-text">0%</span>
+          </div>
+        </div>
+
+        <!-- Intervals -->
+        <div class="lesson-card" data-lesson="intervals">
+          <div class="lesson-icon">📏</div>
+          <h3>Intervalos Musicales</h3>
+          <p>Domina los intervalos y su sonido característico</p>
+          <div class="lesson-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%" data-progress="intervals"></div>
+            </div>
+            <span class="progress-text">0%</span>
+          </div>
+        </div>
+
+        <!-- Chords -->
+        <div class="lesson-card" data-lesson="chords">
+          <div class="lesson-icon">🎹</div>
+          <h3>Acordes</h3>
+          <p>Identifica acordes mayores, menores y sus inversiones</p>
+          <div class="lesson-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%" data-progress="chords"></div>
+            </div>
+            <span class="progress-text">0%</span>
+          </div>
+        </div>
+
+        <!-- Scales -->
+        <div class="lesson-card" data-lesson="scales">
+          <div class="lesson-icon">🎶</div>
+          <h3>Escalas</h3>
+          <p>Explora escalas mayores, menores y modos</p>
+          <div class="lesson-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%" data-progress="scales"></div>
+            </div>
+            <span class="progress-text">0%</span>
+          </div>
+        </div>
+
+        <!-- Rhythm -->
+        <div class="lesson-card" data-lesson="rhythm">
+          <div class="lesson-icon">🥁</div>
+          <h3>Ritmo</h3>
+          <p>Practica lectura rítmica y compases</p>
+          <div class="lesson-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%" data-progress="rhythm"></div>
+            </div>
+            <span class="progress-text">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson Page -->
+  <div id="lessonPage" class="page">
+    <div class="lesson-container">
+      <div class="lesson-header">
+        <h2 id="lessonTitle">Lección</h2>
+        <p id="lessonDescription">Descripción de la lección</p>
+      </div>
+
+      <div class="difficulty-selector">
+        <button class="difficulty-btn active" data-difficulty="beginner">Principiante</button>
+        <button class="difficulty-btn" data-difficulty="intermediate">Intermedio</button>
+        <button class="difficulty-btn" data-difficulty="advanced">Avanzado</button>
+      </div>
+
+      <div class="score-display">
+        <div class="score-item">
+          <div class="label">Puntuación</div>
+          <div class="value" id="currentScore">0</div>
+        </div>
+        <div class="score-item">
+          <div class="label">Racha</div>
+          <div class="value" id="currentStreak">0</div>
+        </div>
+        <div class="score-item">
+          <div class="label">Mejor Racha</div>
+          <div class="value" id="bestStreak">0</div>
+        </div>
+      </div>
+
+      <div class="exercise-area">
+        <div class="question">
+          <h3 id="questionText">Pregunta</h3>
+          <p class="question-hint" id="questionHint"></p>
+        </div>
+
+        <div id="feedbackArea"></div>
+
+        <div class="answer-options" id="answerOptions">
+          <!-- Answer options will be dynamically generated -->
+        </div>
+
+        <div class="piano-container" id="pianoContainer">
+          <div class="piano-keyboard" id="pianoKeyboard">
+            <!-- Piano keys will be dynamically generated -->
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary btn-nav" id="backToDashboard">← Volver al Inicio</button>
+        <button class="btn btn-nav" id="nextQuestion">Siguiente Pregunta →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="audio.js"></script>
+  <script src="piano.js"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
